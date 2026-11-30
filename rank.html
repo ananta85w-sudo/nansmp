@@ -8,6 +8,14 @@
 <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
 
 <style>
+:root{
+    /* Warna kode Minecraft (&0 - &f) */
+    --mc-0:#000000; --mc-1:#0000AA; --mc-2:#00AA00; --mc-3:#00AAAA;
+    --mc-4:#AA0000; --mc-5:#AA00AA; --mc-6:#FFAA00; --mc-7:#AAAAAA;
+    --mc-8:#555555; --mc-9:#5555FF; --mc-a:#55FF55; --mc-b:#55FFFF;
+    --mc-c:#FF5555; --mc-d:#FF55FF; --mc-e:#FFFF55; --mc-f:#FFFFFF;
+}
+*{box-sizing:border-box}
 body{
     margin:0;
     font-family:Arial,Helvetica,sans-serif;
@@ -36,6 +44,7 @@ h1{
     font-family:'Minecraft',monospace;
     font-size:36px;
     margin-bottom:15px;
+    text-align:center;
 }
 .login-success{
     background:rgba(0,0,0,.65);
@@ -52,33 +61,45 @@ h1{
 .rank-container{
     display:flex;
     flex-direction:column;
-    gap:25px;
+    gap:20px;
     max-width:700px;
     width:100%;
 }
 .rank-box{
+    --accent:#fff;
     background:rgba(0,0,0,.65);
     border-radius:14px;
-    padding:20px;
+    border-left:6px solid var(--accent);
+    padding:18px 20px;
     cursor:pointer;
-    transition:.2s;
+    transition:transform .2s, box-shadow .2s;
 }
-.rank-box:hover{
+.rank-box:hover,
+.rank-box.open{
     transform:scale(1.02);
-    box-shadow:0 0 20px rgba(0,255,0,.5);
+    box-shadow:0 0 22px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .rank-header{
     display:flex;
     justify-content:space-between;
     align-items:center;
+    gap:10px;
 }
 .rank-header .name{
     font-family:'Minecraft',monospace;
-    font-size:36px;
+    font-size:32px;
+    text-shadow:2px 2px 0 rgba(0,0,0,.6);
+    word-break:break-word;
+}
+/* Rank dengan warna hitam (&0) tetap terbaca di background gelap */
+.rank-header .name .c-0{
+    text-shadow:0 0 3px #fff,0 0 6px #fff;
 }
 .rank-header .price{
-    font-size:22px;
+    font-size:20px;
     font-weight:bold;
+    color:var(--accent);
+    white-space:nowrap;
 }
 .rank-footer{
     font-family:'Minecraft',monospace;
@@ -90,6 +111,7 @@ h1{
     display:none;
     margin-top:12px;
 }
+.rank-box.open .rank-features{display:block}
 .rank-features ul{
     list-style:none;
     padding:0;
@@ -98,11 +120,15 @@ h1{
 .rank-features li{
     margin:4px 0;
 }
+.rank-features li::before{
+    content:'✔ ';
+    color:var(--accent);
+}
 .buy-row{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-top:12px;
+    margin-top:14px;
 }
 .buy-row button{
     padding:10px 20px;
@@ -113,6 +139,7 @@ h1{
     font-weight:bold;
     cursor:pointer;
 }
+.buy-row button:active{transform:scale(.97)}
 footer{
     margin-top:auto;
     padding:20px;
@@ -123,15 +150,11 @@ footer{
 footer a{color:#00bfff;text-decoration:none}
 footer a:hover{text-decoration:underline}
 
-/* Warna rank */
-.rank-Vip .name{color:#00ffff}
-.rank-Vipplus .name{color:#00ff00}
-.rank-Mvp .name{color:#ffcc00}
-.rank-Mvpplus .name{color:#ff9900}
-.rank-Yongsun .name{color:#ff66ff}
-.rank-Yongsunplus .name{color:#ff33ff}
-.rank-Nightmare .name{color:#ff0000}
-.rank-Nightmareplus .name{color:#9900ff}
+/* Kelas warna Minecraft */
+.c-0{color:var(--mc-0)} .c-1{color:var(--mc-1)} .c-2{color:var(--mc-2)} .c-3{color:var(--mc-3)}
+.c-4{color:var(--mc-4)} .c-5{color:var(--mc-5)} .c-6{color:var(--mc-6)} .c-7{color:var(--mc-7)}
+.c-8{color:var(--mc-8)} .c-9{color:var(--mc-9)} .c-a{color:var(--mc-a)} .c-b{color:var(--mc-b)}
+.c-c{color:var(--mc-c)} .c-d{color:var(--mc-d)} .c-e{color:var(--mc-e)} .c-f{color:var(--mc-f)}
 </style>
 </head>
 
@@ -168,66 +191,102 @@ const params = new URLSearchParams(window.location.search);
 const playerName = params.get('player') || 'Player123';
 document.getElementById('player-name').textContent = playerName;
 
+/*
+  prefix  = potongan teks + kode warna Minecraft, disalin dari prefix LuckPerms:
+  Vip       &e[Vip]
+  Vip+      &6[Vip&a+&6]
+  Mvp       &3[Mvp]
+  Mvp+      &b[Mvp&a+&b]
+  Yongsun   &a[Yong&2Sun&2]
+  Yongsun+  &c[Yong&4Sun&a+&4]
+  Nightmare &9[Night&bmare&b]
+  Nightmare+&0[Night&8mare&a+&8]
+  accent  = warna utama untuk border, glow & harga
+*/
 const rankData = {
- "Vip":{price:15000,features:["Anvil","Heal","Feed","Nick","Repair","Blocklimit 14k","Claim 6x","Sethome 6x"]},
- "Vip+":{price:30000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Blocklimit 35k","Claim 9x","Sethome 9x"]},
- "Mvp":{price:50000,features:["Anvil","Heal","Feed","Nick","Repair",,"Fly","Tp","Blocklimit 50k","Claim 12x","Sethome 12x"]},
- "Mvp+":{price:80000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Blocklimit 75k","Claim 15x","Sethome 15x"]},
- "Yongsun":{price:120000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Blocklimit 100k","Claim 20x","Sethome 20x"]},
- "Yongsun+":{price:170000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Invsee","Blocklimit 125k","Claim 25x","Sethome 25x"]},
- "Nightmare":{price:200000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 500k","Claim 50x","Sethome 50x"]},
- "Nightmare+":{price:300000,features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 1M","Claim 1000x","Sethome 1000x"]}
+ "Vip":{price:15000,accent:"#FFFF55",
+   prefix:[["[Vip","e"],["]","e"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Blocklimit 14k","Claim 6x","Sethome 6x"]},
+ "Vip+":{price:30000,accent:"#FFAA00",
+   prefix:[["[Vip","6"],["+","a"],["]","6"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Blocklimit 35k","Claim 9x","Sethome 9x"]},
+ "Mvp":{price:50000,accent:"#00AAAA",
+   prefix:[["[Mvp]","3"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","Blocklimit 50k","Claim 12x","Sethome 12x"]},
+ "Mvp+":{price:80000,accent:"#55FFFF",
+   prefix:[["[Mvp","b"],["+","a"],["]","b"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Blocklimit 75k","Claim 15x","Sethome 15x"]},
+ "Yongsun":{price:120000,accent:"#00AA00",
+   prefix:[["[Yong","a"],["Sun","2"],["]","2"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Blocklimit 100k","Claim 20x","Sethome 20x"]},
+ "Yongsun+":{price:170000,accent:"#FF5555",
+   prefix:[["[Yong","c"],["Sun","4"],["+","a"],["]","4"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Invsee","Blocklimit 125k","Claim 25x","Sethome 25x"]},
+ "Nightmare":{price:200000,accent:"#5555FF",
+   prefix:[["[Night","9"],["mare","b"],["]","b"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 500k","Claim 50x","Sethome 50x"]},
+ "Nightmare+":{price:300000,accent:"#AAAAAA",
+   prefix:[["[Night","0"],["mare","8"],["+","a"],["]","8"]],
+   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 1M","Claim 1000x","Sethome 1000x"]}
 };
+
+const rupiah = n => n.toLocaleString('id-ID');
+const jam = (date, tz) => date.toLocaleTimeString('id-ID',{timeZone:tz,hour12:false});
 
 const container = document.getElementById('rank-container');
 
 for(const [rankName, data] of Object.entries(rankData)){
-    const box=document.createElement('div');
-    box.className='rank-box rank-'+rankName.replace('+','plus');
+    const box = document.createElement('div');
+    box.className = 'rank-box';
+    box.style.setProperty('--accent', data.accent);
 
-    box.innerHTML=`
+    const prefixHTML = data.prefix
+        .map(([text,code]) => `<span class="c-${code}">${text}</span>`)
+        .join('');
+
+    box.innerHTML = `
     <div class="rank-header">
-        <span class="name">${rankName}</span>
-        <span class="price">Rp ${data.price.toLocaleString()}</span>
+        <span class="name">${prefixHTML}</span>
+        <span class="price">Rp ${rupiah(data.price)}</span>
     </div>
     <div class="rank-footer">Klik untuk melihat fitur</div>
     <div class="rank-features">
         <ul>${data.features.map(f=>`<li>${f}</li>`).join('')}</ul>
         <div class="buy-row">
-            <button>BELI SEKARANG!</button>
-            <b>Rp ${data.price.toLocaleString()}</b>
+            <button type="button">BELI SEKARANG!</button>
+            <b>Rp ${rupiah(data.price)}</b>
         </div>
     </div>`;
     container.appendChild(box);
 
-    const features = box.querySelector('.rank-features');
+    const footer = box.querySelector('.rank-footer');
 
-    box.addEventListener('click',e=>{
+    box.addEventListener('click', e=>{
         if(e.target.tagName === 'BUTTON') return;
-        features.style.display = features.style.display==='block'?'none':'block';
+        const open = box.classList.toggle('open');
+        footer.textContent = open ? 'Klik untuk menutup' : 'Klik untuk melihat fitur';
     });
 
-    box.querySelector('button').onclick = (e)=>{
+    box.querySelector('button').onclick = e=>{
         e.stopPropagation();
         const now = new Date();
         const text = `*🛒 BELI / UPGRADE RANK*
 
 *👤 Nama Minecraft:* ${playerName}
-*📅 Tanggal:* ${now.toLocaleDateString('id-ID')}
+*📅 Tanggal:* ${now.toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta'})}
 
 *⏰ Waktu:*
-• ${now.toLocaleTimeString('id-ID')} WIB
-• ${new Date(now.getTime()+3600000).toLocaleTimeString('id-ID')} WITA
-• ${new Date(now.getTime()+7200000).toLocaleTimeString('id-ID')} WIT
+• ${jam(now,'Asia/Jakarta')} WIB
+• ${jam(now,'Asia/Makassar')} WITA
+• ${jam(now,'Asia/Jayapura')} WIT
 
 *🏆 Beli Rank:* ${rankName}
-*💰 Harga:* Rp. ${data.price.toLocaleString()}
+*💰 Harga:* Rp. ${rupiah(data.price)}
 
 📜 *Syarat & Ketentuan*
 
-Sebelum lanjut membeli, silakan baca syarat dan ketentuan terlebih dahulu:
+Sebelum lanjut membeli, silakan baca syarat dan ketentuan terlebih dahulu di link berikut:
 https://store.nansmp.net/syarat-ketentuan.html`;
-
 
         window.open(`https://wa.me/6287780959219?text=${encodeURIComponent(text)}`,'_blank');
     };
