@@ -197,64 +197,87 @@ const playerName = params.get('player') || 'Player123';
 document.getElementById('player-name').textContent = playerName;
 
 const featInfo = {
-  "Feed": "(/efeed) mengisi penuh bar lapar",
-  "Heal": "(/eheal) memulihkan darah/HP penuh",
-  "Nick": "(/enick) ubah nama panggilan di chat",
-  "Anvil": "(/eanvil) buka anvil dari mana saja",
-  "Fly": "(/efly) terbang bebas di survival",
-  "Sethome multiple": "tambah slot home lebih banyak untuk rank ini",
-  "Repair": "(/erepair) perbaiki item di tangan",
-  "Enderchest": "(/eec) buka ender chest dari mana saja",
-  "Tp": "(/etp) teleportasi ke pemain lain",
-  "Fly safelogin": "aman saat login/keluar saat sedang terbang",
-  "Back": "(/eback) kembali ke lokasi sebelumnya/mati",
-  "Time set": "(/etime set) atur waktu siang/malam",
-  "Vanish": "(/evanish) menghilang tak terlihat pemain",
-  "God": "(/egod) kebal dari damage",
-  "Invsee": "(/einvsee) lihat isi inventory pemain lain",
-  "Blocklimit 1M": "batas maksimal blok/spawner/dll di area hingga 1.000.000",
-  "Claim 6x": "kuota maksimal claim wilayah hingga 6x",
-  "Claim 9x": "kuota maksimal claim wilayah hingga 9x",
-  "Claim 12x": "kuota maksimal claim wilayah hingga 12x",
-  "Claim 15x": "kuota maksimal claim wilayah hingga 15x",
-  "Claim 20x": "kuota maksimal claim wilayah hingga 20x",
-  "Claim 25x": "kuota maksimal claim wilayah hingga 25x",
-  "Claim 50x": "kuota maksimal claim wilayah hingga 50x",
-  "Claim 1000x": "kuota maksimal claim wilayah hingga 1.000x",
-  "Sethome 6x": "batas titik home tersimpan hingga 6 lokasi",
-  "Sethome 9x": "batas titik home tersimpan hingga 9 lokasi",
-  "Sethome 12x": "batas titik home tersimpan hingga 12 lokasi",
-  "Sethome 15x": "batas titik home tersimpan hingga 15 lokasi",
-  "Sethome 20x": "batas titik home tersimpan hingga 20 lokasi",
-  "Sethome 25x": "batas titik home tersimpan hingga 25 lokasi",
-  "Sethome 1000x": "batas titik home tersimpan hingga 1.000 lokasi"
+  "essentials.heal": "(/eheal) mengisi penuh darah/HP"
 };
 
 const rankData = {
  "Vip":{price:15000,accent:"#FFFF55",
    prefix:[["[Vip","e"],["]","e"]],
-   features:["Feed","Heal","Nick","Anvil","Claim 6x","Sethome 6x"]},
+   features:[
+     "Redprotect.limits.blocks.14000",
+     "Redprotect.limits.claim.6",
+     "essentials.anvil",
+     "essentials.feed",
+     "essentials.heal",
+     "essentials.nick",
+     "essentials.sethome.multiple.vip"
+   ]},
  "Vip+":{price:30000,accent:"#FFAA00",
    prefix:[["[Vip","6"],["+","a"],["]","6"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Repair","Enderchest","Sethome multiple","Claim 9x","Sethome 9x"]},
+   features:[
+     "Redprotect.limits.blocks.35000",
+     "essentials.fly",
+     "essentials.repair",
+     "essentials.sethome.multiple.vip+",
+     "essentials.workbench",
+     "redprotect.limits.claim.9"
+   ]},
  "Mvp":{price:50000,accent:"#00AAAA",
    prefix:[["[Mvp]","3"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Repair","Enderchest","Tp","Sethome multiple","Claim 12x","Sethome 12x"]},
+   features:[
+     "Essentials.enchant.all",
+     "Redprotect.limits.blocks.50000",
+     "Redprotect.limits.claim.12",
+     "essentials.sethome.multiple.mvp",
+     "essentials.tp"
+   ]},
  "Mvp+":{price:80000,accent:"#55FFFF",
    prefix:[["[Mvp","b"],["+","a"],["]","b"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Sethome multiple","Claim 15x","Sethome 15x"]},
+   features:[
+     "Redprotect.limits.blocks.75000",
+     "Redprotect.limits.claim.15",
+     "essentials.back",
+     "essentials.chat.color",
+     "essentials.chat.format",
+     "essentials.enderchest",
+     "essentials.sethome.multiple.mvp+"
+   ]},
  "Yongsun":{price:120000,accent:"#00AA00",
    prefix:[["[Yong","a"],["Sun","2"],["]","2"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Sethome multiple","Claim 20x","Sethome 20x"]},
+   features:[
+     "Redprotect.limits.blocks.100000",
+     "Redprotect.limits.claim.20",
+     "Redprotect.limits.claim.27",
+     "essentials.sethome.multiple.yongsun",
+     "essentials.time.set"
+   ]},
  "Yongsun+":{price:170000,accent:"#FF5555",
    prefix:[["[Yong","c"],["Sun","4"],["+","a"],["]","4"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Sethome multiple","Claim 25x","Sethome 25x"]},
+   features:[
+     "Redprotect.limits.blocks.125000",
+     "Redprotect.limits.claim.25",
+     "essentials.sethome.multiple.yongsun+",
+     "essentials.weather"
+   ]},
  "Nightmare":{price:200000,accent:"#5555FF",
    prefix:[["[Night","9"],["mare","b"],["]","b"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Vanish","Sethome multiple","Claim 50x","Sethome 25x"]},
+   features:[
+     "Redprotect.limits.blocks.500000",
+     "Redprotect.limits.claim.50",
+     "essentials.sethome.multiple.nightmare",
+     "essentials.vanish"
+   ]},
  "Nightmare+":{price:300000,accent:"#AAAAAA",
    prefix:[["[Night","0"],["mare","8"],["+","a"],["]","8"]],
-   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Vanish","Invsee","God","Blocklimit 1M","Claim 1000x","Sethome 1000x"]}
+   features:[
+     "Redprotect.limits.blocks.100000000",
+     "Redprotect.limits.claim.1000",
+     "essentials.eco.multiplier.5",
+     "essentials.exp.multiplier.5",
+     "essentials.god",
+     "essentials.invsee",
+     "essentials.sethome.multiple.nightmare+"
+   ]}
 };
 
 const rupiah = n => n.toLocaleString('id-ID');
