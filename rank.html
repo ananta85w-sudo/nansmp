@@ -118,11 +118,16 @@ h1{
     margin:0;
 }
 .rank-features li{
-    margin:4px 0;
+    margin:6px 0;
+    line-height:1.4;
 }
 .rank-features li::before{
     content:'✔ ';
     color:var(--accent);
+}
+.feat-desc{
+    color:#bbb;
+    font-size:13px;
 }
 .buy-row{
     display:flex;
@@ -191,43 +196,65 @@ const params = new URLSearchParams(window.location.search);
 const playerName = params.get('player') || 'Player123';
 document.getElementById('player-name').textContent = playerName;
 
-/*
-  prefix  = potongan teks + kode warna Minecraft, disalin dari prefix LuckPerms:
-  Vip       &e[Vip]
-  Vip+      &6[Vip&a+&6]
-  Mvp       &3[Mvp]
-  Mvp+      &b[Mvp&a+&b]
-  Yongsun   &a[Yong&2Sun&2]
-  Yongsun+  &c[Yong&4Sun&a+&4]
-  Nightmare &9[Night&bmare&b]
-  Nightmare+&0[Night&8mare&a+&8]
-  accent  = warna utama untuk border, glow & harga
-*/
+const featInfo = {
+  "Feed": "(/efeed) mengisi penuh bar lapar",
+  "Heal": "(/eheal) memulihkan darah/HP penuh",
+  "Nick": "(/enick) ubah nama panggilan di chat",
+  "Anvil": "(/eanvil) buka anvil dari mana saja",
+  "Fly": "(/efly) terbang bebas di survival",
+  "Sethome multiple": "tambah slot home lebih banyak untuk rank ini",
+  "Repair": "(/erepair) perbaiki item di tangan",
+  "Enderchest": "(/eec) buka ender chest dari mana saja",
+  "Tp": "(/etp) teleportasi ke pemain lain",
+  "Fly safelogin": "aman saat login/keluar saat sedang terbang",
+  "Back": "(/eback) kembali ke lokasi sebelumnya/mati",
+  "Time set": "(/etime set) atur waktu siang/malam",
+  "Vanish": "(/evanish) menghilang tak terlihat pemain",
+  "God": "(/egod) kebal dari damage",
+  "Invsee": "(/einvsee) lihat isi inventory pemain lain",
+  "Blocklimit 1M": "batas maksimal blok/spawner/dll di area hingga 1.000.000",
+  "Claim 6x": "kuota maksimal claim wilayah hingga 6x",
+  "Claim 9x": "kuota maksimal claim wilayah hingga 9x",
+  "Claim 12x": "kuota maksimal claim wilayah hingga 12x",
+  "Claim 15x": "kuota maksimal claim wilayah hingga 15x",
+  "Claim 20x": "kuota maksimal claim wilayah hingga 20x",
+  "Claim 25x": "kuota maksimal claim wilayah hingga 25x",
+  "Claim 50x": "kuota maksimal claim wilayah hingga 50x",
+  "Claim 1000x": "kuota maksimal claim wilayah hingga 1.000x",
+  "Sethome 6x": "batas titik home tersimpan hingga 6 lokasi",
+  "Sethome 9x": "batas titik home tersimpan hingga 9 lokasi",
+  "Sethome 12x": "batas titik home tersimpan hingga 12 lokasi",
+  "Sethome 15x": "batas titik home tersimpan hingga 15 lokasi",
+  "Sethome 20x": "batas titik home tersimpan hingga 20 lokasi",
+  "Sethome 25x": "batas titik home tersimpan hingga 25 lokasi",
+  "Sethome 1000x": "batas titik home tersimpan hingga 1.000 lokasi"
+};
+
 const rankData = {
  "Vip":{price:15000,accent:"#FFFF55",
    prefix:[["[Vip","e"],["]","e"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Blocklimit 14k","Claim 6x","Sethome 6x"]},
+   features:["Feed","Heal","Nick","Anvil","Claim 6x","Sethome 6x"]},
  "Vip+":{price:30000,accent:"#FFAA00",
    prefix:[["[Vip","6"],["+","a"],["]","6"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Blocklimit 35k","Claim 9x","Sethome 9x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Repair","Enderchest","Sethome multiple","Claim 9x","Sethome 9x"]},
  "Mvp":{price:50000,accent:"#00AAAA",
    prefix:[["[Mvp]","3"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","Blocklimit 50k","Claim 12x","Sethome 12x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Repair","Enderchest","Tp","Sethome multiple","Claim 12x","Sethome 12x"]},
  "Mvp+":{price:80000,accent:"#55FFFF",
    prefix:[["[Mvp","b"],["+","a"],["]","b"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Blocklimit 75k","Claim 15x","Sethome 15x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Sethome multiple","Claim 15x","Sethome 15x"]},
  "Yongsun":{price:120000,accent:"#00AA00",
    prefix:[["[Yong","a"],["Sun","2"],["]","2"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Blocklimit 100k","Claim 20x","Sethome 20x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Sethome multiple","Claim 20x","Sethome 20x"]},
  "Yongsun+":{price:170000,accent:"#FF5555",
    prefix:[["[Yong","c"],["Sun","4"],["+","a"],["]","4"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Time set","Vanish","Invsee","Blocklimit 125k","Claim 25x","Sethome 25x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Sethome multiple","Claim 25x","Sethome 25x"]},
  "Nightmare":{price:200000,accent:"#5555FF",
    prefix:[["[Night","9"],["mare","b"],["]","b"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 500k","Claim 50x","Sethome 50x"]},
+   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Vanish","Sethome multiple","Claim 50x","Sethome 25x"]},
  "Nightmare+":{price:300000,accent:"#AAAAAA",
    prefix:[["[Night","0"],["mare","8"],["+","a"],["]","8"]],
-   features:["Anvil","Heal","Feed","Nick","Repair","Fly","Tp","God","Vanish","Invsee","Blocklimit 1M","Claim 1000x","Sethome 1000x"]}
+   features:["Feed","Heal","Nick","Anvil","Fly","Fly safelogin","Repair","Enderchest","Tp","Back","Time set","Vanish","Invsee","God","Blocklimit 1M","Claim 1000x","Sethome 1000x"]}
 };
 
 const rupiah = n => n.toLocaleString('id-ID');
@@ -244,6 +271,11 @@ for(const [rankName, data] of Object.entries(rankData)){
         .map(([text,code]) => `<span class="c-${code}">${text}</span>`)
         .join('');
 
+    const featuresHTML = data.features.map(f => {
+        const desc = featInfo[f] ? ` <span class="feat-desc">— ${featInfo[f]}</span>` : '';
+        return `<li><b>${f}</b>${desc}</li>`;
+    }).join('');
+
     box.innerHTML = `
     <div class="rank-header">
         <span class="name">${prefixHTML}</span>
@@ -251,7 +283,7 @@ for(const [rankName, data] of Object.entries(rankData)){
     </div>
     <div class="rank-footer">Klik untuk melihat fitur</div>
     <div class="rank-features">
-        <ul>${data.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+        <ul>${featuresHTML}</ul>
         <div class="buy-row">
             <button type="button">BELI SEKARANG!</button>
             <b>Rp ${rupiah(data.price)}</b>
